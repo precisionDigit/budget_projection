@@ -37,6 +37,5 @@ public class Hypothese extends BaseUuidEntity {
     @JoinColumn(name = "id_rubrique", nullable = false)
     public Rubrique rubrique;
     
-    @Transient
     public Double fiabilite;
 }

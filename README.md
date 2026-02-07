@@ -34,3 +34,13 @@ Cette API renvoie :
 - MySQL (serveur existant) + base budget_projection
 - Tables principales (ton script MPD)
 - Option: exécuter src/main/resources/schema-extra.sql pour RECETTE_HISTORIQUE et FACTEUR_VALEUR
+
+## Lancer l'app
+pour la premiere uitisation :
+	- cd /scripts/
+	- lancer le fichier budget_projection.sql puis data_local.sql dans ton executeur de code sql de mysql
+	
+Ensuite
+	lancer quarkus :
+	- mvn clean compile quarkus:dev
+	- verifier dans un navigateur le swagger : http://localhost:8080/q/swagger-ui
