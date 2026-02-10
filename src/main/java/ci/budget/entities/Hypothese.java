@@ -24,7 +24,7 @@ public class Hypothese extends BaseUuidEntity {
     @Column(name = "ecart", precision = 50, scale = 0)
     public BigDecimal ecart;
 
-    @Column(name = "index_année", nullable = false)
+    @Column(name = "index_annee", nullable = false)
     public Integer indexAnnee;
 
     @Column(name = "statut", nullable = false)
@@ -37,5 +37,6 @@ public class Hypothese extends BaseUuidEntity {
     @JoinColumn(name = "id_rubrique", nullable = false)
     public Rubrique rubrique;
     
-    public Double fiabilite;
+    @Column(nullable = true, precision = 5, scale = 2)
+    public BigDecimal fiabilite;
 }

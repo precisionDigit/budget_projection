@@ -62,7 +62,6 @@ public class RegieParamService {
         f.code = dto.code;
         f.libelle = dto.libelle;
         f.uniteDeMesure = dto.uniteDeMesure;
-        f.rubrique = rubrique;
         f.persist();
         return f;
     }

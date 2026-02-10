@@ -2,8 +2,6 @@ package ci.budget.entities;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.validation.constraints.Size;
 
@@ -21,7 +19,7 @@ public class Facteur extends BaseUuidEntity {
     @Column(name = "unite_de_mesure", nullable = false)
     public String uniteDeMesure;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "id_rubrique", nullable = false)
-    public Rubrique rubrique;
+//    @ManyToOne(optional = false)
+//    @JoinColumn(name = "id_rubrique", nullable = false)
+//    public Rubrique rubrique;
 }

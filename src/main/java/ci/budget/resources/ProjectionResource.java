@@ -3,6 +3,8 @@ package ci.budget.resources;
 import ci.budget.business.ProjectionService;
 import ci.budget.dtos.ConsolidationGlobaleDto;
 import ci.budget.dtos.HypotheseSaisieDto;
+import ci.budget.dtos.IaPredictResponseDto;
+import ci.budget.dtos.IaPredictResponseDto.ForecastPoint;
 import ci.budget.dtos.ProjectionRequestDto;
 import ci.budget.entities.Hypothese;
 
@@ -28,8 +30,8 @@ public class ProjectionResource {
 
     @POST
     @Path("/generer")
-    public List<Hypothese> generer(ProjectionRequestDto dto) {
-        return service.generer(dto);
+    public IaPredictResponseDto generer(ProjectionRequestDto dto) {
+        return service.genererPourRubrique(dto);
     }
 
     @PUT

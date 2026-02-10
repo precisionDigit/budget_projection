@@ -2,6 +2,7 @@ package ci.budget.entities;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
@@ -18,7 +19,7 @@ public class Cadrage extends BaseUuidEntity {
     @Column(name = "libelle", nullable = false)
     public String libelle;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_exercice", nullable = false)
     public ExerciceBudgetaire exercice;
 }

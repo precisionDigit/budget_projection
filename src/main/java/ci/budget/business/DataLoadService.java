@@ -3,6 +3,7 @@ package ci.budget.business;
 import ci.budget.business.util.ApiErrors;
 import ci.budget.dtos.FacteurValeurDto;
 import ci.budget.dtos.RecetteHistoriqueDto;
+import ci.budget.entities.ExerciceBudgetaire;
 import ci.budget.entities.Facteur;
 import ci.budget.entities.FacteurValeur;
 import ci.budget.entities.RecetteHistorique;
@@ -38,12 +39,19 @@ public class DataLoadService {
         if (facteur == null) {
             throw ApiErrors.notFound("Facteur introuvable");
         }
+        
+        ExerciceBudgetaire exercice = ExerciceBudgetaire.find("libelle", dto.annee).singleResult();
+        
+        if (exercice == null) {
+            throw ApiErrors.notFound("Exercice introuvable");
+        }
+        
 
-        FacteurValeur fv = FacteurValeur.find("facteur.id=?1 and annee=?2", dto.facteurId, dto.annee).firstResult();
+        FacteurValeur fv = FacteurValeur.find("facteur.id=?1 and annee.id=?2", dto.facteurId, exercice.id).firstResult();
         if (fv == null) {
             fv = new FacteurValeur();
             fv.facteur = facteur;
-            fv.annee = dto.annee;
+            fv.annee = exercice;
         }
         fv.valeur = dto.valeur;
         fv.persist();
