@@ -1,0 +1,7 @@
+services:
+  ai-service:
+    build: .
+    container_name: ai-service
+    ports:
+      - "8010:8010"
+    restart: unless-stopped

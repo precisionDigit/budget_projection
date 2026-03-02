@@ -1,0 +1,23 @@
+.product-image {
+    width: 50px;
+    height: auto;
+}
+
+.product-badge {
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    color: rgb(255, 255, 255);
+    font-size: 0.75rem;
+}
+
+.status-instock {
+    background-color: #22c55e;
+}
+
+.status-lowstock {
+    background-color: #f97316;
+}
+
+.status-outofstock {
+    background-color: #ef4444;
+}
