@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import { Dropdown } from 'primereact/dropdown';
@@ -201,7 +201,13 @@ export default function ConsolidationPage() {
                 params: { cadrageId: activeCadrageId }
             });
             const nb = res.data?.consolidated ?? 0;
-            toast.current?.show({ severity: 'success', summary: t('success'), detail: `${nb} ${t('hypothesesConsolidated')}`, life: 3000 });
+            const skipped = res.data?.skipped ?? 0;
+            if (skipped > 0) {
+                toast.current?.show({ severity: 'warn', summary: t('success'),
+                    detail: `${nb} ${t('hypothesesConsolidated')}, ${skipped} ignorée(s) (erreur/pas de données)`, life: 5000 });
+            } else {
+                toast.current?.show({ severity: 'success', summary: t('success'), detail: `${nb} ${t('hypothesesConsolidated')}`, life: 3000 });
+            }
             await loadRubriques();
         } catch (error: any) {
             toast.current?.show({ severity: 'error', summary: t('error'), detail: error?.response?.data?.message || t('error'), life: 4000 });

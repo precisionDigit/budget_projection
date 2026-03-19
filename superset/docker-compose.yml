@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  superset-db:
+    image: postgres:15
+    container_name: superset_db
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: superset
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: superset
+    volumes:
+      - superset_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  superset-redis:
+    image: redis:7
+    container_name: superset_redis
+    platform: linux/amd64
+    restart: unless-stopped
+
+  superset:
+    image: apache/superset:3.1.0
+    container_name: superset_app
+    platform: linux/amd64
+    environment:
+      SUPERSET_SECRET_KEY: "budget_projection_superset_secret_key_2026"
+      SUPERSET_CONFIG_PATH: /app/superset_config.py
+    volumes:
+      - ./superset_config.py:/app/superset_config.py
+      - ./bootstrap.sh:/app/bootstrap.sh
+    ports:
+      - "8088:8088"
+    depends_on:
+      - superset-db
+      - superset-redis
+    networks:
+      - default
+      - mysql_net
+    restart: unless-stopped
+    entrypoint: [ "/bin/bash", "/app/bootstrap.sh" ]
+
+volumes:
+  superset_db_data:
+
+
+networks:
+  mysql_net:
+    external: true
+    name: projection-budget-ai_default

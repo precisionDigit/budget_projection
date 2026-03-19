@@ -223,19 +223,44 @@ public class ProjectionResource {
         if (rubrique != null) {
             List<Rubrique> rubriquesMemCode = Rubrique.list("code=?1", rubrique.code);
             for (Rubrique rb : rubriquesMemCode) {
-                hypotheses.addAll(Hypothese.list("rubrique.id=?1 and statut != 'CONSOLIDÉ'", rb.id));
+                hypotheses.addAll(Hypothese.list(
+                    "rubrique.id=?1 and statut in ('GENEREE','SAISIE')", rb.id));
             }
         } else {
-            hypotheses = Hypothese.list("rubrique.id=?1 and statut != 'CONSOLIDÉ'", rubriqueId);
+            hypotheses = Hypothese.list(
+                "rubrique.id=?1 and statut in ('GENEREE','SAISIE')", rubriqueId);
         }
         int count = 0;
+        int skipped = 0;
         for (Hypothese h : hypotheses) {
+            // Skip hypotheses without valid projection data
+            if (!hasValidProjectionData(h)) {
+                skipped++;
+                continue;
+            }
             service.consolider(h.id, null);
             count++;
         }
         Map<String, Object> result = new HashMap<>();
         result.put("consolidated", count);
+        result.put("skipped", skipped);
         return result;
+    }
+
+    /**
+     * Vérifie qu'une hypothèse a des données de projection valides pour consolidation.
+     * Rejette: ERREUR, pas de projection, projection nulle sans saisie.
+     */
+    private boolean hasValidProjectionData(Hypothese h) {
+        if ("ERREUR".equals(h.statut)) return false;
+        // Must have either a manual entry or a non-zero projection
+        if (h.valeurProjeteeSaisie != null && h.valeurProjeteeSaisie.compareTo(java.math.BigDecimal.ZERO) != 0) {
+            return true;
+        }
+        if (h.valeurProjetee != null && h.valeurProjetee.compareTo(java.math.BigDecimal.ZERO) != 0) {
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -279,19 +304,26 @@ public class ProjectionResource {
         List<Hypothese> hypotheses;
         if (cadrageId != null && !cadrageId.trim().isEmpty()) {
             hypotheses = Hypothese.list(
-                    "rubrique.regie.id=?1 and rubrique.cadrage.id=?2 and statut != 'CONSOLIDÉ'",
+                    "rubrique.regie.id=?1 and rubrique.cadrage.id=?2 and statut in ('GENEREE','SAISIE')",
                     regieId, cadrageId);
         } else {
             hypotheses = Hypothese.list(
-                    "rubrique.regie.id=?1 and statut != 'CONSOLIDÉ'", regieId);
+                    "rubrique.regie.id=?1 and statut in ('GENEREE','SAISIE')", regieId);
         }
         int count = 0;
+        int skipped = 0;
         for (Hypothese h : hypotheses) {
+            // Skip hypotheses without valid projection data
+            if (!hasValidProjectionData(h)) {
+                skipped++;
+                continue;
+            }
             service.consolider(h.id, null);
             count++;
         }
         Map<String, Object> result = new HashMap<>();
         result.put("consolidated", count);
+        result.put("skipped", skipped);
         return result;
     }
 

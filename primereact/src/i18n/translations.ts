@@ -563,6 +563,36 @@ export const translations = {
 
   // CRUD page extra empty messages
   noRecordsFound: { fr: 'Aucun enregistrement trouvé.', en: 'No records found.' },
+
+  // BI Toggle
+  biAnalytics: { fr: 'Vue Multi-Rubriques', en: 'Multi-Rubrique View' },
+  chartsView: { fr: 'Graphiques', en: 'Charts' },
+  openFullscreen: { fr: 'Ouvrir en plein écran', en: 'Open fullscreen' },
+
+  // Enhanced Analytics Charts
+  growthRateTitle: { fr: 'Taux de Croissance Annuel (%)', en: 'Year-over-Year Growth Rate (%)' },
+  historicalGrowth: { fr: 'Croissance Historique', en: 'Historical Growth' },
+  projectedGrowth: { fr: 'Croissance Projetée', en: 'Projected Growth' },
+  comparisonTitle: { fr: 'Historique vs Projections (M FCFA)', en: 'Historical vs Projections (M FCFA)' },
+  historicalAmount: { fr: 'Montant Historique', en: 'Historical Amount' },
+  projectedAmount: { fr: 'Montant Projeté', en: 'Projected Amount' },
+  regressionTitle: { fr: 'Régression Linéaire', en: 'Linear Regression' },
+  regressionLine: { fr: 'Droite de régression', en: 'Regression Line' },
+  trainingPoints: { fr: 'Données historiques', en: 'Training Data' },
+  predictionPoints: { fr: 'Prédictions', en: 'Predictions' },
+  errorMarginTitle: { fr: 'Marge d\'Erreur des Projections', en: 'Projection Error Margin' },
+  upperBound: { fr: 'Borne supérieure', en: 'Upper Bound' },
+  lowerBound: { fr: 'Borne inférieure', en: 'Lower Bound' },
+  projectedValue: { fr: 'Valeur projetée', en: 'Projected Value' },
+  allProjectionsView: { fr: 'Vue Multi-Rubriques', en: 'Multi-Rubrique View' },
+  clickToExpand: { fr: 'Cliquer pour agrandir', en: 'Click to expand' },
+  detailTitle: { fr: 'Analyse Détaillée', en: 'Detailed Analysis' },
+  evolutionPct: { fr: 'Évolution', en: 'Evolution' },
+  errorMarginLabel: { fr: 'Marge d\'erreur', en: 'Error margin' },
+  avgReliability: { fr: 'Fiabilité moyenne', en: 'Avg. Reliability' },
+  regressionSlope: { fr: 'Pente de régression', en: 'Regression Slope' },
+  regressionIntercept: { fr: 'Ordonnée à l\'origine', en: 'Y-Intercept' },
+  insufficientData: { fr: 'Données insuffisantes', en: 'Insufficient data' },
 } as const;
 
 export type TranslationKey = keyof typeof translations;
